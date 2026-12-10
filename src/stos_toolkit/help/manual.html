@@ -1,0 +1,1612 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<title>STOS-Toolkit - User Manual</title><style>
+@page { size: A4; margin: 18mm 18mm 20mm 18mm; }
+:root { --ink: #1b2340; --accent: #e8483b; --muted: #5a6075; --rule: #d9dce6; --code-bg: #1e1e1e; }
+* { box-sizing: border-box; }
+body { font-family: -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif; color: #222; font-size: 10.5pt;
+       line-height: 1.5; margin: 0; }
+h1, h2, h3 { color: var(--ink); line-height: 1.25; }
+h2 { font-size: 17pt; margin: 0 0 8pt; padding-bottom: 4pt; border-bottom: 2px solid var(--accent); break-after: avoid; }
+h3 { font-size: 12pt; margin: 14pt 0 4pt; break-after: avoid; }
+p { margin: 0 0 7pt; }
+ul, ol { margin: 0 0 8pt; padding-left: 18pt; }
+li { margin-bottom: 3pt; }
+li > p { margin: 0 0 3pt; }
+code { font-family: Menlo, Monaco, monospace; font-size: 9pt; background: #f0f1f5; padding: 0.5pt 3pt; border-radius: 3px; }
+kbd { font-family: -apple-system, sans-serif; font-size: 8.5pt; border: 1px solid #b8bccb; border-bottom-width: 2px;
+      border-radius: 3px; padding: 0 4pt; background: #fafbfc; white-space: nowrap; }
+pre { font-family: Menlo, Monaco, monospace; font-size: 8.8pt; line-height: 1.45; background: var(--code-bg);
+      color: #d4d4d4; padding: 8pt 10pt; border-radius: 6px; margin: 4pt 0 10pt; white-space: pre-wrap; break-inside: avoid; }
+pre code { background: none; padding: 0; font-size: inherit; color: inherit; }
+table { border-collapse: collapse; width: 100%; margin: 4pt 0 10pt; font-size: 9.5pt; break-inside: auto; }
+th, td { text-align: left; vertical-align: top; padding: 4pt 6pt; border-bottom: 1px solid var(--rule); }
+th { background: #eef0f6; color: var(--ink); }
+tr { break-inside: avoid; }
+a { color: inherit; text-decoration: none; border-bottom: 1px dotted #9aa0b5; }
+.note { border-left: 4px solid #f5a623; background: #fff8ea; padding: 6pt 10pt; margin: 6pt 0 10pt;
+        border-radius: 0 4px 4px 0; break-inside: avoid; }
+.tip { border-left: 4px solid #3b8de8; background: #eef5fd; padding: 6pt 10pt; margin: 6pt 0 10pt;
+       border-radius: 0 4px 4px 0; break-inside: avoid; }
+section { break-before: page; }
+section.first { break-before: auto; }
+.cover { height: 250mm; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+.cover img { width: 46mm; height: 46mm; image-rendering: pixelated; margin-bottom: 14mm; }
+.cover h1 { font-size: 34pt; margin: 0 0 4mm; }
+.cover .sub { font-size: 14pt; color: var(--muted); margin-bottom: 18mm; }
+.cover .small { font-size: 9.5pt; color: var(--muted); max-width: 130mm; }
+.toc .intro { margin-bottom: 12pt; }
+.toc ol { list-style: none; padding: 0; font-size: 11pt; }
+.toc li { display: flex; border-bottom: 1px dotted #c5c9d6; padding: 3pt 0; margin: 0; }
+.toc li a { flex: 1; border: none; }
+</style></head><body>
+<div class="cover"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQAAAAEACAYAAABccqhmAAAEqElEQVR4nO3doYqcVxiA4TNlaf3KUiYQpqJmVakKEVNfESJDRS4gIkSGiBAZVuQCIkpkiKjvihBVqmIqugR2KZXrW7O9g38gIZzZfZ/HfgvnN/PywTmwqzHZerO9nP0NMMv56clq2uFjjC9mHg7MJQAQJgAQJgAQJgAQJgAQJgAQ9tnvIN3zw/6+E7ABQJgAQJgAQJgAQJgAQJgAQJgAQNgn3zG654er+07ABgBhAgBhAgBhAgBhAgBhAgBhAgBhq6t+z39+ejL1/PVmuzg/++u3MdONb39cnL/95mLMdPvvw8X5zcdfjpk+PPtvXOd3AjYACBMACBMACBMACBMACBMACBMACDvY93t+4OPt+n3bACBMACBMACBMACBMACBMACBMACBMACBMACBMACBMACBMACBMACBMACBMACBMACBMACBMACBMACBMACBMACBMACBMACBs5f8CQJcNAMIEAMIEAMIEAMIEAMIEAMIEAMIOxhV3eOt46vkX7x4uzt+/uhgzHd07XJy/v/dhzHT06ubi/OHmwZjp+PTFuM5sABAmABAmABAmABAmABAmABAmABAmABAmABAmABAmABAmABAmABAmABAmABAmABAmABAmABAmABAmABAmABAmABAmABAmABAmABAmABAmABAmABAmABAmABAmABC2Wm+2l7M/ApjDBgBhAgBhAgBhAgBhAgBhAgBhAgBhB+OK295aTz3/5N354vzF8wdjpgePXizO3z/+ecx09OyXxfn917fHTC/vvh3XmQ0AwgQAwgQAwgQAwgQAwgQAwgQAwgQAwgQAwgQAwgQAwgQAwgQAwgQAwgQAwgQAwgQAwgQAwgQAwgQAwgQAwgQAwgQAwgQAwgQAwgQAwgQAwgQAwgQAwgQAwgQAwlbrzfZy9kcAc9gAIEwAIEwAIEwAIEwAIEwAIEwAIOxgXHH3n7+Zev7LR3cW52d//DRmuvH9r4vzp7cuxkxP3h0uzm++Ph4zfbj7cFxnNgAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIEwAIW60328vZHwHMYQOAMAGAMAGAMAGAMAGAMAGAMAGAMAGAMAGAMAGAMAGAMAGAMAGAMAGAMAGAsIOx537f/Dv7E+Cj/XD61dhnNgAIEwAIEwAIEwAIEwAIEwAIEwAI2/t3APt+jwpXmQ0AwgQAwgQAwgQAwgQAwgQAwgQAwvb+HcCfT89mfwJ8tO+e3Bj7zAYAYQIAYQIAYQIAYQIAYQIAYQIAYav1Zns5+yOAOWwAECYAECYAECYAECYAECYAECYAELba9Qez3wmcvvln5vHwSTZ3vh4znZ+eLP7GbQAQJgAQJgAQJgAQJgAQJgAQJgAQtvMdwL6/E4Cy8x33/LvYACBMACBMACBMACBMACBMACBMACDsk98B7OKdAMy759/FBgBhAgBhAgBhAgBhAgBhAgBhAgBhn/0dwC7eCVB2/pnv+XexAUCYAECYAECYAECYAECYAECYAMDo+h/P1GawnPMY+gAAAABJRU5ErkJggg==" alt=""><h1>STOS-Toolkit</h1><div class="sub">User manual</div>
+<div class="small">Graphic tools for making games in STOS BASIC on the Atari ST: sprites, screens and the graphics of a whole project, from the command line or in one window.<br><br>Version 0.1.0</div></div>
+<section class="first toc"><h2>Contents</h2><div class="intro"><p>This manual explains every tool, option, menu and shortcut of STOS-Toolkit in one place. It covers the command line and
+the windows (the GUI). The topic pages in <code>docs/</code> go deeper into single subjects (file formats, the manifest, ...); this
+manual links to them instead of repeating them.</p>
+<div class="note"><strong>Keep this manual up to date:</strong> when a tool, option, menu or shortcut changes, change this file in the same commit.</div></div><ol><li><a href="#1-what-the-toolkit-is">1. What the Toolkit is</a></li><li><a href="#2-installing-and-starting">2. Installing and starting</a></li><li><a href="#3-the-command-line">3. The command line</a></li><li><a href="#4-the-workbench">4. The workbench</a></li><li><a href="#5-the-project-panel-and-the-project-menu">5. The project panel and the Project menu</a></li><li><a href="#6-the-sprite-editor">6. The sprite editor</a></li><li><a href="#7-the-picture-converter">7. The picture converter</a></li><li><a href="#8-a-stos-project-folders-and-files">8. A STOS project: folders and files</a></li><li><a href="#9-working-with-stos-studio">9. Working with STOS Studio</a></li><li><a href="#10-using-the-results-in-stos">10. Using the results in STOS</a></li><li><a href="#11-what-is-not-finished-yet">11. What is not finished yet</a></li><li><a href="#12-troubleshooting-and-faq">12. Troubleshooting and FAQ</a></li></ol></section>
+<section><h2 id="1-what-the-toolkit-is">1. What the Toolkit is</h2>
+<p>STOS-Toolkit is a set of graphic tools for making games in STOS BASIC on the Atari ST. It runs on your Mac (it is
+written in Python with PySide6 and Pillow) and writes ordinary Atari files that STOS can load:</p>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>What it does</th>
+<th>Window?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Workbench</strong></td>
+<td>all the tools in one window, one tab per file, with a project panel</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><strong>Sprite editor</strong></td>
+<td>draw sprites pixel by pixel; palette, hotspots, animation preview; <code>.MBK</code> / <code>.SPR</code> banks</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><strong>Converter</strong> (picture converter)</td>
+<td>turn a picture into an ST screen or a sprite bank, with a live preview</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><strong>png-to-screen</strong></td>
+<td>the same screen conversion from the command line</td>
+<td>no</td>
+</tr>
+<tr>
+<td><strong>png-to-sprites</strong></td>
+<td>the same sprite conversion from the command line, including auto-slice</td>
+<td>no</td>
+</tr>
+<tr>
+<td><strong>bank-info</strong></td>
+<td>print a sprite bank as JSON (sizes, hot spots, palette) and write a PNG per sprite; made for STOS Studio</td>
+<td>no</td>
+</tr>
+<tr>
+<td><strong>screen-to-png</strong></td>
+<td>turn an ST screen or a packed picture back into a PNG</td>
+<td>no</td>
+</tr>
+<tr>
+<td><strong>build</strong></td>
+<td>rebuild all the graphics of a project from its manifest <code>stos-toolkit.json</code></td>
+<td>no</td>
+</tr>
+</tbody>
+</table>
+<p>Words used in this manual:</p>
+<ul>
+<li>
+<p><strong>Sprite bank</strong>: a STOS file (<code>.MBK</code>, or <code>.SPR</code> without the bank header) that holds sprites and one 16-colour palette.
+  Details: <a href="https://github.com/dimfilhub/STOS-Toolkit/blob/main/docs/mbk-format.md">mbk-format.md</a>.</p>
+</li>
+<li>
+<p><strong>ST screen</strong>: a 320x200, 16-colour picture: <code>.NEO</code> (NEOchrome), <code>.PI1</code> (DEGAS), <code>.PAC</code> (STOS packed screen) or a
+  <code>.MBK</code> bank that holds a packed screen. Details: <a href="https://github.com/dimfilhub/STOS-Toolkit/blob/main/docs/screen-formats.md">screen-formats.md</a>,
+  <a href="https://github.com/dimfilhub/STOS-Toolkit/blob/main/docs/packed-screens.md">packed-screens.md</a>.</p>
+</li>
+<li><strong>ST colours</strong>: the ST has 512 colours (3 bits each for red, green, blue). Every colour you pick or convert is
+  "snapped" to the nearest one of them.</li>
+<li><strong>Colour 0</strong>: the first palette colour. In STOS it is the screen background, and it is transparent in sprites.</li>
+<li><strong>Hotspot</strong>: the point of a sprite that STOS puts at the x, y you give in <code>SPRITE</code>. Often the feet, or the centre.</li>
+<li><strong>Project</strong>: a folder with a <code>stos-toolkit.json</code> manifest that says how every graphic is made (see sections 5 and 8).</li>
+</ul>
+<p>The Toolkit is free (MIT licence). If it is useful to you, you can support its development on
+<a href="https://ko-fi.com/dimfil">Ko-fi</a>.</p>
+</section><section><h2 id="2-installing-and-starting">2. Installing and starting</h2>
+<h3 id="installing">Installing</h3>
+<p>You need Python 3.10 or newer. The Toolkit is tested on macOS.</p>
+<pre><code class="language-bash">git clone https://github.com/dimfilhub/STOS-Toolkit.git
+</code></pre>
+<pre><code class="language-bash">cd STOS-Toolkit
+</code></pre>
+<pre><code class="language-bash">python3 -m venv .venv
+</code></pre>
+<pre><code class="language-bash">.venv/bin/pip install -e &quot;.[dev]&quot;
+</code></pre>
+<p>This makes a private Python folder <code>.venv</code> inside the project, installs PySide6 and Pillow into it, and creates the
+command <code>.venv/bin/stos-toolkit</code>. The <code>-e</code> means "editable": when the code changes (for example after <code>git pull</code>) you
+do not have to install again. <code>[dev]</code> also installs <code>pytest</code> for the tests.</p>
+<h3 id="starting">Starting</h3>
+<p>Every tool starts from one command, run from the <code>STOS-Toolkit</code> folder:</p>
+<pre><code class="language-bash">.venv/bin/stos-toolkit workbench
+</code></pre>
+<p><code>.venv/bin/stos-toolkit &lt;tool&gt; [arguments]</code> starts any tool (section 3 lists them all). If the command is not
+installed, <code>.venv/bin/python -m stos_toolkit &lt;tool&gt; [arguments]</code> does the same.</p>
+<div class="note"><strong>Planned, not available yet:</strong> a double-click app for macOS, Windows and Linux that needs no terminal and no Python.
+How to build it is still being decided. For now, start the Toolkit from the terminal, or from
+STOS Studio (section 9).</div>
+<h3 id="running-the-tests">Running the tests</h3>
+<pre><code class="language-bash">.venv/bin/python -m pytest
+</code></pre>
+<p>Some tests read real STOS banks from your own STOS folder (<code>$STOS_SAMPLES</code>, default <code>~/Retro/Atari_ST/hdd/stos/STOS</code>).
+They are skipped when that folder is not there.</p>
+</section><section><h2 id="3-the-command-line">3. The command line</h2>
+<p>Short summary: <a href="https://github.com/dimfilhub/STOS-Toolkit/blob/main/docs/command-line.md">command-line.md</a>. This section lists every option.</p>
+<h3 id="31-the-stos-toolkit-command-itself">3.1 The <code>stos-toolkit</code> command itself</h3>
+<pre><code>stos-toolkit &lt;tool&gt; [arguments]
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+<th>Exit code</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>stos-toolkit</code> (nothing)</td>
+<td>shows the usage and the tool list</td>
+<td>2</td>
+</tr>
+<tr>
+<td><code>stos-toolkit help</code>, <code>-h</code>, <code>--help</code></td>
+<td>shows the usage and the tool list</td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>stos-toolkit version</code>, <code>-V</code>, <code>--version</code></td>
+<td>shows the version, e.g. <code>stos-toolkit 0.1.0</code></td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>stos-toolkit list</code></td>
+<td>one line per tool: name and description</td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>stos-toolkit list --json</code></td>
+<td>the tools as JSON, for other programs (STOS Studio)</td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>stos-toolkit &lt;tool&gt; --help</code></td>
+<td>the options of one command line tool (see the note below)</td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>stos-toolkit &lt;unknown&gt;</code></td>
+<td>"unknown tool" and the usage, on stderr</td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+<p><code>list --json</code> prints a list like this:</p>
+<pre><code class="language-json">[{&quot;name&quot;: &quot;sprite-editor&quot;, &quot;description&quot;: &quot;Sprite editor for STOS sprite banks&quot;, &quot;opens&quot;: [&quot;.mbk&quot;, &quot;.spr&quot;], &quot;gui&quot;: true}, ...]
+</code></pre>
+<ul>
+<li><code>opens</code> = the file types the tool can open when you give a file on the command line.</li>
+<li><code>gui</code> = <code>true</code> if the tool opens a window; <code>false</code> if it just runs and exits.</li>
+</ul>
+<p><strong>Exit codes</strong> of the tools: 0 = it worked, 1 = the tool failed (the message is on stderr), 2 = wrong usage (a bad or
+missing option). A window tool returns the code of the window when you close it (normally 0).</p>
+<div class="note"><strong>Note:</strong> <code>--help</code> works for the five tools that do not open a window (<code>build</code>, <code>png-to-screen</code>, <code>png-to-sprites</code>,
+<code>screen-to-png</code>, <code>bank-info</code>). The window tools (<code>workbench</code>, <code>sprite-editor</code>, <code>converter</code>) do not have a <code>--help</code>: they take
+<code>--help</code> as a file name. Their arguments are all listed below.</div>
+<p>The old module commands still work too: <code>python -m stos_toolkit.sprite_editor</code>, <code>python -m stos_toolkit.png_converter</code>,
+<code>python -m stos_toolkit.png_to_sprites</code>.</p>
+<h3 id="32-workbench-all-tools-in-one-window">3.2 <code>workbench</code>: all tools in one window</h3>
+<pre><code>stos-toolkit workbench [--project FOLDER [--assets-folder NAME]] [file ...]
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>file ...</code></td>
+<td>files to open, each in its own tab. The tool is chosen by the file type (section 4.3).</td>
+</tr>
+<tr>
+<td><code>--project FOLDER</code></td>
+<td>open the project in this folder. If the folder has no <code>stos-toolkit.json</code>, the workbench asks once whether to create the Toolkit files there (section 5.2).</td>
+</tr>
+<tr>
+<td><code>--assets-folder NAME</code></td>
+<td>only used when that question creates a new project: the name of the folder for the built files (default <code>assets</code>). STOS Studio passes its own <code>assetsFolder</code> setting here.</td>
+</tr>
+</tbody>
+</table>
+<p>Without <code>--project</code>, the workbench opens the project you had open last time (if it is still there).</p>
+<p>Examples:</p>
+<pre><code class="language-bash">.venv/bin/stos-toolkit workbench
+</code></pre>
+<pre><code class="language-bash">.venv/bin/stos-toolkit workbench testdata/BALLS.MBK testdata/balls_sheet.png
+</code></pre>
+<pre><code class="language-bash">.venv/bin/stos-toolkit workbench --project ~/STOS/MyGame --assets-folder resources
+</code></pre>
+<h3 id="33-sprite-editor-the-sprite-editor-in-its-own-window">3.3 <code>sprite-editor</code>: the sprite editor in its own window</h3>
+<pre><code>stos-toolkit sprite-editor [bank.MBK | bank.SPR]
+</code></pre>
+<p>Opens the sprite editor; with a file name it opens that bank. Only the first file name is used.</p>
+<pre><code class="language-bash">.venv/bin/stos-toolkit sprite-editor testdata/BALLS.MBK
+</code></pre>
+<h3 id="34-converter-the-picture-converter-in-its-own-window">3.4 <code>converter</code>: the picture converter in its own window</h3>
+<pre><code>stos-toolkit converter [picture]
+</code></pre>
+<p>Opens the converter; with a file name it opens that picture (PNG, JPEG, BMP, GIF, TIFF, or an ST screen <code>.NEO</code>, <code>.PI1</code>,
+<code>.PAC</code>, or a packed-screen <code>.MBK</code>). Only the first file name is used.</p>
+<pre><code class="language-bash">.venv/bin/stos-toolkit converter testdata/balls_sheet.png
+</code></pre>
+<h3 id="35-png-to-screen-a-picture-to-an-st-screen">3.5 <code>png-to-screen</code>: a picture to an ST screen</h3>
+<pre><code>stos-toolkit png-to-screen INPUT OUTPUT [options]
+</code></pre>
+<ul>
+<li><code>INPUT</code>: the picture (PNG, JPEG, ... anything Pillow reads). An ST screen cannot be the input here; open it in the
+  converter window instead.</li>
+<li><code>OUTPUT</code>: the screen to write. <strong>The extension decides the format:</strong> <code>.neo</code>, <code>.pi1</code>, <code>.pac</code> (STOS packed screen) or
+  <code>.mbk</code> (a STOS bank that holds a packed screen).</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--fit fit\|fill\|stretch\|center</code></td>
+<td><code>fit</code></td>
+<td>how the picture becomes 320x200. <code>fit</code>: keep the proportions, add bars; <code>fill</code>: keep the proportions, crop; <code>stretch</code>: ignore the proportions; <code>center</code>: no scaling.</td>
+</tr>
+<tr>
+<td><code>--dither none\|floyd\|ordered</code></td>
+<td><code>floyd</code></td>
+<td><code>none</code>: nearest colour; <code>floyd</code>: smooth (Floyd-Steinberg); <code>ordered</code>: a regular 4x4 pattern</td>
+</tr>
+<tr>
+<td><code>--colours N</code></td>
+<td><code>16</code></td>
+<td>use at most N colours (1 to 16)</td>
+</tr>
+<tr>
+<td><code>--palette auto\|FILE</code></td>
+<td><code>auto</code></td>
+<td><code>auto</code> picks the best colours for this picture. Or take the palette of a file: <code>.neo</code>, <code>.pi1</code>, <code>.pac</code>, <code>.mbk</code> / <code>.spr</code>, or an indexed (palette) PNG.</td>
+</tr>
+<tr>
+<td><code>--background #RRGGBB</code></td>
+<td><code>#000000</code></td>
+<td>the colour of the bars and of transparent areas</td>
+</tr>
+<tr>
+<td><code>--include #RRGGBB,...</code></td>
+<td>none</td>
+<td>colours that must be in the palette (for example <code>#ffffff</code> for thin white lines that would otherwise get lost)</td>
+</tr>
+<tr>
+<td><code>--preview FILE.png</code></td>
+<td>none</td>
+<td>also save the result as a PNG, to look at it</td>
+</tr>
+</tbody>
+</table>
+<p>It prints the palette and a <code>PALETTE $...</code> line for your STOS program (section 10).</p>
+<pre><code class="language-bash">.venv/bin/stos-toolkit png-to-screen title.png TITLE.PI1 --dither ordered --include '#ffffff'
+</code></pre>
+<pre><code class="language-bash">.venv/bin/stos-toolkit png-to-screen title.png TITLE.MBK --fit fill --preview check.png
+</code></pre>
+<h3 id="36-png-to-sprites-pictures-to-a-sprite-bank">3.6 <code>png-to-sprites</code>: pictures to a sprite bank</h3>
+<pre><code>stos-toolkit png-to-sprites INPUT... OUTPUT [options]
+</code></pre>
+<p>The <strong>last</strong> name is always the output, and it must end in <code>.MBK</code> (with the STOS bank header) or <code>.SPR</code> (without it).
+There are three ways to give the pictures:</p>
+<ul>
+<li><strong>one sheet cut into a grid</strong>: <code>sheet.png BANK.MBK --cell 32x32</code></li>
+<li><strong>one sheet with sprites anywhere</strong>: <code>sheet.png BANK.MBK --auto</code> (auto-slice)</li>
+<li><strong>one picture per sprite</strong>: <code>a.png b.png c.png BANK.MBK</code></li>
+</ul>
+<p>Cutting a sheet:</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--cell WxH</code></td>
+<td>none</td>
+<td>cut one sheet into cells of this size, e.g. <code>32x32</code></td>
+</tr>
+<tr>
+<td><code>--margin N</code></td>
+<td><code>0</code></td>
+<td>with <code>--cell</code>: empty space around the edge of the sheet</td>
+</tr>
+<tr>
+<td><code>--spacing N</code></td>
+<td><code>0</code></td>
+<td>with <code>--cell</code>: empty space between the cells</td>
+</tr>
+<tr>
+<td><code>--keep-empty</code></td>
+<td>off</td>
+<td>with <code>--cell</code>: keep cells with nothing visible (normally they are skipped)</td>
+</tr>
+<tr>
+<td><code>--auto</code></td>
+<td>off</td>
+<td>find the sprites on one sheet by the empty space between them (instead of <code>--cell</code>)</td>
+</tr>
+<tr>
+<td><code>--gap N</code></td>
+<td><code>4</code></td>
+<td>with <code>--auto</code>: two parts need at least N empty pixels between them to be two sprites</td>
+</tr>
+<tr>
+<td><code>--min-pixels N</code></td>
+<td><code>1</code></td>
+<td>with <code>--auto</code>: ignore specks with fewer than N visible pixels</td>
+</tr>
+<tr>
+<td><code>--align WHERE</code></td>
+<td>keep each size</td>
+<td>put all sprites in cells of the same size: <code>center</code>, <code>top</code>, <code>bottom</code>, <code>left</code>, <code>right</code>, <code>top-left</code>, <code>top-right</code>, <code>bottom-left</code>, <code>bottom-right</code></td>
+</tr>
+</tbody>
+</table>
+<p>Transparency, size and hotspot:</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--transparent #RRGGBB</code></td>
+<td>none</td>
+<td>this exact colour becomes transparent (for pictures without an alpha channel, e.g. a magenta background)</td>
+</tr>
+<tr>
+<td><code>--trim</code></td>
+<td>off</td>
+<td>cut the empty space around the sprites; all frames get the same cut, so animations stay lined up</td>
+</tr>
+<tr>
+<td><code>--hotspot SPEC</code></td>
+<td><code>topleft</code></td>
+<td><code>topleft</code>, <code>center</code>, <code>bottom</code> (bottom centre, good for feet) or <code>x,y</code></td>
+</tr>
+</tbody>
+</table>
+<p>Colours:</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--colours N</code></td>
+<td><code>16</code></td>
+<td>use at most N colours (1 to 16)</td>
+</tr>
+<tr>
+<td><code>--palette auto\|FILE</code></td>
+<td><code>auto</code></td>
+<td><code>auto</code> = the best colours; or the palette of a <code>.MBK</code> / <code>.SPR</code> / <code>.neo</code> / <code>.pi1</code> / <code>.pac</code> / indexed PNG (to match graphics you already have)</td>
+</tr>
+<tr>
+<td><code>--include #RRGGBB,...</code></td>
+<td>none</td>
+<td>colours that must be in the palette</td>
+</tr>
+<tr>
+<td><code>--background #RRGGBB</code></td>
+<td><code>#000000</code></td>
+<td>colour 0 of an automatic palette (= the STOS screen background)</td>
+</tr>
+<tr>
+<td><code>--no-background</code></td>
+<td>off</td>
+<td>do not reserve colour 0; the darkest colour comes first instead</td>
+</tr>
+<tr>
+<td><code>--dither none\|floyd\|ordered</code></td>
+<td><code>none</code></td>
+<td>small sprites usually look better without dithering</td>
+</tr>
+<tr>
+<td><code>--preview FILE.png</code></td>
+<td>none</td>
+<td>also save all sprites as one PNG sheet</td>
+</tr>
+</tbody>
+</table>
+<p>Rules the command checks (exit code 2 if broken): give at least one picture and the output; use <code>--cell</code> <strong>or</strong>
+<code>--auto</code>, not both; <code>--cell</code> and <code>--auto</code> work on exactly one sheet; <code>--gap</code> and <code>--min-pixels</code> are at least 1;
+<code>--colours</code> is 1 to 16.</p>
+<p>STOS sprites are a multiple of 16 pixels wide: narrower pictures get transparent pixels added on the right. The
+biggest sprite is 255 rows high and 255 x 16 pixels wide. Like <code>png-to-screen</code>, the command prints a <code>PALETTE $...</code>
+line. More about each step, and about auto-slice: <a href="https://github.com/dimfilhub/STOS-Toolkit/blob/main/docs/png-to-sprites.md">png-to-sprites.md</a>.</p>
+<pre><code class="language-bash">.venv/bin/stos-toolkit png-to-sprites balls_sheet.png BALLS.MBK --cell 32x32 --margin 1 --spacing 1 --transparent '#ff00ff' --hotspot bottom
+</code></pre>
+<pre><code class="language-bash">.venv/bin/stos-toolkit png-to-sprites ripped.png HERO.MBK --auto --min-pixels 40 --align bottom --hotspot bottom --preview check.png
+</code></pre>
+<pre><code class="language-bash">.venv/bin/stos-toolkit png-to-sprites walk1.png walk2.png walk3.png WALK.MBK --trim --palette HERO.MBK
+</code></pre>
+<h3 id="37-screen-to-png-look-at-an-st-screen">3.7 <code>screen-to-png</code>: look at an ST screen</h3>
+<pre><code>stos-toolkit screen-to-png INPUT OUTPUT.png [--scale N]
+</code></pre>
+<ul>
+<li><code>INPUT</code>: <code>.neo</code>, <code>.pi1</code>, <code>.pac</code>, or a <code>.mbk</code> that holds a packed picture. Packed pictures may be any size and any of
+  the three ST resolutions; high-resolution (monochrome) pictures come out black on white.</li>
+<li><code>--scale N</code> (default 1): make the PNG N times bigger, with sharp pixels.</li>
+</ul>
+<pre><code class="language-bash">.venv/bin/stos-toolkit screen-to-png INTRO.PAC intro.png --scale 2
+</code></pre>
+<h3 id="38-build-build-a-projects-graphics">3.8 <code>build</code>: build a project's graphics</h3>
+<pre><code>stos-toolkit build [PROJECT] [--status] [--only NAME ...] [--force] [--init [--assets-folder NAME]]
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PROJECT</code></td>
+<td>the project folder (default: the current folder)</td>
+</tr>
+<tr>
+<td>(no option)</td>
+<td>build every item that is missing or out of date</td>
+</tr>
+<tr>
+<td><code>--status</code></td>
+<td>show every item and its status; builds nothing</td>
+</tr>
+<tr>
+<td><code>--only NAME [NAME ...]</code></td>
+<td>build only these items</td>
+</tr>
+<tr>
+<td><code>--force</code></td>
+<td>rebuild everything, <strong>and</strong> overwrite files that were changed by hand or not built by this project</td>
+</tr>
+<tr>
+<td><code>--init</code></td>
+<td>start a project in the folder: an empty <code>stos-toolkit.json</code>, an <code>art/</code> folder (your pictures) and an <code>assets/</code> folder (the built files). Existing files are not touched.</td>
+</tr>
+<tr>
+<td><code>--assets-folder NAME</code></td>
+<td>with <code>--init</code>: another name for the folder of built files (default <code>assets</code>)</td>
+</tr>
+</tbody>
+</table>
+<p>It prints one line per item, starting with <code>built</code>, <code>ok</code> (up to date), <code>FAILED</code>, <code>EDITED</code> (changed by hand: refused),
+<code>EXISTS</code> (not built by this project: refused) or <code>NOSOURCE</code>, and then a summary such as <code>1 built, 2 up to date, 0 problem(s)</code>.</p>
+<p>Exit codes: 0 = fine (or nothing to do), 1 = an item failed or was refused, 2 = wrong usage or a problem in the manifest.
+The manifest and the statuses are explained in <a href="https://github.com/dimfilhub/STOS-Toolkit/blob/main/docs/project-manifest.md">project-manifest.md</a>.</p>
+<pre><code class="language-bash">.venv/bin/stos-toolkit build --init ~/STOS/MyGame
+</code></pre>
+<pre><code class="language-bash">.venv/bin/stos-toolkit build ~/STOS/MyGame --status
+</code></pre>
+<pre><code class="language-bash">.venv/bin/stos-toolkit build ~/STOS/MyGame --only balls title
+</code></pre>
+<h3 id="39-bank-info-describe-a-sprite-bank">3.9 <code>bank-info</code>: describe a sprite bank</h3>
+<pre><code>stos-toolkit bank-info BANK.MBK [--preview FOLDER]
+</code></pre>
+<p>Prints the bank as JSON: for every sprite its <code>number</code> (from 1, like STOS), <code>width</code>, <code>height</code>, <code>hot_x</code>, <code>hot_y</code>, and the
+16 palette colours as <code>#rrggbb</code>. With <code>--preview FOLDER</code> it also writes <code>1.png</code>, <code>2.png</code>, ... (transparent background) and
+adds their full paths as <code>preview</code>. A file that is not a sprite bank gives an error and exit code 1. STOS Studio uses this
+for sprite hints; you can use it to check a bank without opening the editor.</p>
+</section><section><h2 id="4-the-workbench">4. The workbench</h2>
+<p><strong>Look and theme (all tools).</strong> Every window uses the same font (Atkinson Hyperlegible, a typeface made to be easy to read;
+it is free under the SIL Open Font License, see <code>src/stos_toolkit/fonts/OFL.txt</code>) and the same colours, which are all Atari ST
+colours. <strong>View, Theme</strong> chooses <em>Same as system</em> (the default), <em>Light</em> or <em>Dark</em>. The choice is remembered and is the same
+for the workbench, the sprite editor and the converter. The colours of your artwork are never changed by the theme.</p>
+<p><strong>Palette strip (workbench).</strong> Under the tabs, one bar shows the 16 colours of the open file, each with its number. It follows the
+active tab (sprite bank, or the last converted result) and is hidden while there is no palette. Hover a swatch to see its colour
+(<code>$742</code>); click it to copy that colour for your STOS program.</p>
+<p><strong>Messages (all tools).</strong> Routine news (Saved, Opened, Copied, Built) appears in the status bar at the bottom of the window and goes
+away by itself. A dialog appears only for a problem or a question. A problem says what could not be done, why, and what to try.
+A question has buttons named for what they do (for example <strong>Discard changes</strong> / <strong>Keep editing</strong>); the safe button is the default.
+Start it with <code>.venv/bin/stos-toolkit workbench</code> (all arguments: section 3.2). Topic page: <a href="https://github.com/dimfilhub/STOS-Toolkit/blob/main/docs/workbench.md">workbench.md</a>.</p>
+<p>The workbench is one window that holds the sprite editor and the converter as <strong>tabs</strong>, one tab per file, plus the
+<strong>Project</strong> panel on the left. The tools inside the tabs are exactly the same as when they run in their own window
+(sections 6 and 7); only the menus differ a little (section 4.2).</p>
+<h3 id="41-the-window">4.1 The window</h3>
+<ul>
+<li><strong>No tab open:</strong> the middle shows a welcome page with three buttons: <strong>New sprite bank</strong>, <strong>Convert a picture...</strong>
+  (pick a picture, it opens in a Converter tab) and <strong>Open file...</strong>.</li>
+<li><strong>Tabs:</strong> each tab shows the file name, with <code>*</code> at the end when it has unsaved changes. A converter tab that edits a
+  project item is called <code>name (recipe)</code>. You can drag tabs to reorder them, and close one with its close button.</li>
+<li><strong>Title bar:</strong> <code>STOS Toolkit</code>, or <code>STOS Toolkit - FOLDER</code> when a project is open.</li>
+<li>The <strong>Project</strong> panel can be moved to another side, or closed; bring it back with <strong>View &gt; Show project panel</strong>.</li>
+<li>The workbench remembers its size, its position and whether the Project panel is open, and starts the same way next time. The standalone Sprite editor and Picture converter remember their size and position.</li>
+</ul>
+<h3 id="42-menus">4.2 Menus</h3>
+<p>The menu bar <strong>follows the tab</strong> you are looking at: the File menu always has the workbench's own items, and the active
+tab adds its own items in the middle. The Sprites tab also adds its <strong>Edit</strong> and <strong>Sprite</strong> menus. <strong>View</strong> and <strong>Help</strong> are always last. Order in every tool: File, (Project), Edit, Sprite, View, Help.</p>
+<div class="tip">Shortcuts in this manual are written as on the Mac. On Windows and Linux use <strong>Ctrl</strong> instead of <strong>Cmd</strong>; there
+Close tab, Quit and Redo use the system's own keys (for example <kbd>Ctrl</kbd><kbd>F4</kbd> for Close tab and <kbd>Ctrl</kbd><kbd>Y</kbd> for Redo).</div>
+<p><strong>File</strong> menu:</p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Shortcut</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>New sprite bank</td>
+<td><kbd>Cmd</kbd><kbd>N</kbd></td>
+<td>a new Sprites tab with an empty bank</td>
+</tr>
+<tr>
+<td>New converter</td>
+<td><kbd>Cmd</kbd><kbd>Shift</kbd><kbd>N</kbd></td>
+<td>a new, empty Converter tab</td>
+</tr>
+<tr>
+<td>Open...</td>
+<td><kbd>Cmd</kbd><kbd>O</kbd></td>
+<td>open one or more files, each in the right kind of tab</td>
+</tr>
+<tr>
+<td>Open recent</td>
+<td></td>
+<td>the last 10 files and projects you opened, newest first, with their folder; files that are gone are left out. <strong>Clear list</strong> empties it. A project opens as with <strong>Project &gt; Open project...</strong></td>
+</tr>
+<tr>
+<td><em>(Sprites tab)</em> Save, Save as..., Import..., Export...</td>
+<td></td>
+<td>see section 6.2</td>
+</tr>
+<tr>
+<td><em>(Converter tab)</em> Save...</td>
+<td><kbd>Cmd</kbd><kbd>S</kbd></td>
+<td>see section 7.6</td>
+</tr>
+<tr>
+<td>Close tab</td>
+<td><kbd>Cmd</kbd><kbd>W</kbd></td>
+<td>close the active tab (asks first if it has unsaved changes)</td>
+</tr>
+<tr>
+<td>Quit</td>
+<td><kbd>Cmd</kbd><kbd>Q</kbd></td>
+<td>close the workbench (asks about every tab with unsaved changes)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Edit</strong> and <strong>Sprite</strong> menus (only while a Sprites tab is active): see section 6.2. <strong>View</strong> menu: <em>Show project panel</em>, and <em>Theme</em> (section 4).</p>
+<p><strong>Help</strong> menu (every tool):</p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>User's manual</td>
+<td>opens this manual as a web page in your browser</td>
+</tr>
+<tr>
+<td>Keyboard shortcuts...</td>
+<td>lists every shortcut of the window you are in</td>
+</tr>
+<tr>
+<td>About STOS Toolkit</td>
+<td>the version and a short description, with links to the manual, the source code on GitHub, the MIT licence, the font and its licence, and Ko-fi (on the Mac this item is in the application menu)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Project</strong> menu: see section 5.4.</p>
+<p>Shortcuts of a tool (the drawing tools B, G, S, ... of the sprite editor) only work in the tab you see. <kbd>Cmd</kbd><kbd>B</kbd>
+(Build all) and F5 (Refresh status) work in every tab.</p>
+<h3 id="43-open-by-file-type">4.3 Open by file type</h3>
+<p><strong>Open...</strong>, the welcome page, a double-click in the project's file list, dropping files and file names on the command
+line all choose the tool by the file type:</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Opens in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.mbk</code>, <code>.spr</code> sprite banks</td>
+<td>a <strong>Sprites</strong> tab (sprite editor)</td>
+</tr>
+<tr>
+<td><code>.mbk</code> that holds a packed picture (not sprites)</td>
+<td>a <strong>Converter</strong> tab</td>
+</tr>
+<tr>
+<td><code>.png</code>, <code>.jpg</code>, <code>.jpeg</code>, <code>.bmp</code>, <code>.gif</code>, <code>.tif</code>, <code>.tiff</code></td>
+<td>a <strong>Converter</strong> tab</td>
+</tr>
+<tr>
+<td>ST screens <code>.neo</code>, <code>.pi1</code>, <code>.pac</code></td>
+<td>a <strong>Converter</strong> tab: the screen opens as an ordinary picture, so you can convert it again, change its palette or pack it</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>A file that is already open is not opened twice: the workbench switches to its tab.</li>
+<li>A file type the workbench does not know shows "The workbench does not know this file type".</li>
+<li>If a file cannot be read, an error is shown and no empty tab is left behind.</li>
+<li>The Open dialog lists the supported types and lets you pick several files at once.</li>
+</ul>
+<h3 id="44-drag-and-drop">4.4 Drag and drop</h3>
+<p>Drop one or more files anywhere on the workbench window: each opens as in section 4.3.</p>
+<h3 id="45-unsaved-changes">4.5 Unsaved changes</h3>
+<ul>
+<li>A Sprites tab with unsaved changes shows <code>*</code> in its tab title.</li>
+<li><strong>Close tab</strong> or the tab's close button asks "This bank has changes that are not saved". <strong>Discard changes</strong> closes it, <strong>Keep editing</strong> (the default) keeps the tab open.</li>
+<li><strong>Quit</strong> (or closing the window) goes through the tabs one by one, shows each tab that has unsaved changes and asks;
+  one <strong>No</strong> cancels quitting.</li>
+<li>Converter tabs never ask: the converter keeps no unsaved work (your picture is not changed; you save a result when you
+  want one).</li>
+</ul>
+<h3 id="46-between-the-tools">4.6 Between the tools</h3>
+<ul>
+<li><strong>Send to Sprite editor</strong> (a button in a Converter tab, on the <strong>Sprites</strong> options): opens the converted sprites as a
+  new, unsaved bank in a new Sprites tab, named after the picture. There you can touch them up and save them.</li>
+</ul>
+</section><section><h2 id="5-the-project-panel-and-the-project-menu">5. The project panel and the Project menu</h2>
+<p>A project is a folder with a <code>stos-toolkit.json</code> manifest. The manifest lists the <strong>items</strong> of the project (the
+graphics), and for each one its <strong>recipe</strong>: the source picture(s), the output file and the converter settings. The
+format: <a href="https://github.com/dimfilhub/STOS-Toolkit/blob/main/docs/project-manifest.md">project-manifest.md</a>.</p>
+<h3 id="51-opening-a-project">5.1 Opening a project</h3>
+<ul>
+<li><strong>Project &gt; Open project...</strong> (or the <strong>Open...</strong> button at the top of the panel): pick a folder that contains
+  <code>stos-toolkit.json</code>.</li>
+<li><strong>Project &gt; New project...</strong> (or <strong>New...</strong>): pick or create a folder. If it has no manifest yet, the Toolkit files are
+  created at once (<code>stos-toolkit.json</code>, <code>art/</code>, <code>assets/</code>), without a question, because you asked for it.</li>
+<li><code>stos-toolkit workbench --project FOLDER</code>: see section 5.2.</li>
+<li>The last project you opened is opened again at the next start. <strong>Project &gt; Close project</strong> closes it and forgets it,
+  so the next start opens no project.</li>
+</ul>
+<h3 id="52-starting-on-a-folder-that-is-not-a-project-yet">5.2 Starting on a folder that is not a project yet</h3>
+<p><code>stos-toolkit workbench --project FOLDER [--assets-folder NAME]</code> (this is what STOS Studio's "Open workbench" command
+runs):</p>
+<ul>
+<li>If the folder is a Toolkit project, it opens at once.</li>
+<li>If the folder has no <code>stos-toolkit.json</code>, the workbench asks <strong>once</strong>: "Create the Toolkit files here?". Only <strong>Yes</strong>
+  writes anything: the manifest, an <code>art/</code> folder for your pictures and an assets folder for the built files (<code>assets/</code>,
+  or the <code>--assets-folder</code> name). Your other files (such as <code>main.stos</code>) are not touched. <strong>No</strong> opens the workbench
+  without a project.</li>
+<li>If the project has a <code>.gitignore</code> that does not list <code>.stos-toolkit/</code> (the Toolkit's small state folder), a second
+  question offers to add that line. The Toolkit never creates a <code>.gitignore</code> itself.</li>
+<li><strong>New project...</strong> asks the same <code>.gitignore</code> question.</li>
+</ul>
+<h3 id="53-the-panel">5.3 The panel</h3>
+<p>From top to bottom:</p>
+<ul>
+<li>The <strong>project name</strong> (hover over it to see the full path) and the <strong>Open...</strong> / <strong>New...</strong> buttons.</li>
+<li><strong>Items (stos-toolkit.json)</strong>: a table with the columns <strong>Item</strong> (its name), <strong>Output</strong> (the file it makes) and
+  <strong>Status</strong>. Hover over an item to see its type, sources and output; hover over a status to see the details.
+  The status has a coloured dot (the dot stays visible on the selected row):</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Colour</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>up to date</code></td>
+<td>green</td>
+<td>nothing changed since the last build</td>
+</tr>
+<tr>
+<td><code>out of date</code></td>
+<td>orange</td>
+<td>a source picture, palette file or setting changed: build it again</td>
+</tr>
+<tr>
+<td><code>missing</code></td>
+<td>grey</td>
+<td>the output file does not exist yet</td>
+</tr>
+<tr>
+<td><code>edited by hand</code></td>
+<td>red</td>
+<td>the output was changed after the last build (for example in the sprite editor)</td>
+</tr>
+<tr>
+<td><code>not built by this project</code></td>
+<td>red</td>
+<td>the output exists, but this project did not make it</td>
+</tr>
+<tr>
+<td><code>source missing</code></td>
+<td>red</td>
+<td>a source picture or palette file is not there</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Double-click an item</strong> to edit its recipe (section 5.6).</p>
+<ul>
+<li>Buttons <strong>Build all</strong>, <strong>Build selected</strong> and <strong>Refresh</strong>.</li>
+<li><strong>Files</strong>: the project's banks, screens, pictures, the manifest and <code>.stos</code> / <code>.asc</code> files (other files and hidden
+  folders are not shown). Double-click a file to open it in the right tab (section 4.3).</li>
+<li><strong>Build log</strong>: what happened, with the same lines as <code>stos-toolkit build</code>, and messages such as
+  <code>added balls to the project</code> or <code>manifest problem: ...</code>.</li>
+</ul>
+<p>The statuses refresh by themselves: after you save in any tab, when you switch tabs, and when you come back to the
+window from another program. So a hand edit in a Sprites tab, or a picture you changed in another paint program,
+shows up at once. If you edit <code>stos-toolkit.json</code> by hand and make a mistake, the log says <code>manifest problem: ...</code> (once)
+and the panel keeps using the last good manifest.</p>
+<h3 id="54-the-project-menu">5.4 The Project menu</h3>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Shortcut</th>
+<th>Enabled when</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Open project...</td>
+<td></td>
+<td>always</td>
+<td>open a project folder</td>
+</tr>
+<tr>
+<td>New project...</td>
+<td></td>
+<td>always</td>
+<td>start a project in a folder (or open it if it is one already)</td>
+</tr>
+<tr>
+<td>Close project</td>
+<td></td>
+<td>a project is open</td>
+<td>close it; the next start opens no project</td>
+</tr>
+<tr>
+<td>Build all</td>
+<td><kbd>Cmd</kbd><kbd>B</kbd></td>
+<td>a project is open</td>
+<td>build every item that needs it</td>
+</tr>
+<tr>
+<td>Build selected item</td>
+<td></td>
+<td>an item is selected</td>
+<td>build only that item</td>
+</tr>
+<tr>
+<td>Refresh status</td>
+<td><kbd>F5</kbd></td>
+<td>a project is open</td>
+<td>check all statuses again</td>
+</tr>
+<tr>
+<td>Add picture to project...</td>
+<td></td>
+<td>a project is open and the active tab is a Converter tab that is not already a recipe</td>
+<td>section 5.5</td>
+</tr>
+<tr>
+<td>Edit recipe of selected item</td>
+<td></td>
+<td>an item is selected</td>
+<td>section 5.6</td>
+</tr>
+</tbody>
+</table>
+<h3 id="55-building-and-how-hand-edited-files-are-protected">5.5 Building, and how hand-edited files are protected</h3>
+<p><strong>Build all</strong> / <strong>Build selected</strong> only make what is missing or out of date; items that are up to date are skipped.</p>
+<p>If a built file was <strong>changed by hand</strong> (for example you drew in a Sprites tab and saved), or a file with that name
+exists that this project did not make, the build does <strong>not</strong> overwrite it. Instead it lists those files and asks
+"Overwrite changed files?":</p>
+<ul>
+<li><strong>Overwrite files</strong>: those items are rebuilt, and your hand edits in them are lost.</li>
+<li><strong>Keep my files</strong> (the default): they are left alone and stay <code>edited by hand</code> / <code>not built by this project</code>.</li>
+</ul>
+<p>Files are written safely (first to a temporary file, then renamed), so a failing item keeps its old output, and one
+failing item does not stop the others. On the command line the same protection applies; there <code>--force</code> is the "Yes".</p>
+<div class="tip">Tip: if you want to keep hand edits for good, make the edited bank the source of a <code>copy</code> item, or give the hand-made
+bank another output name.</div>
+<h3 id="56-add-to-project-edit-recipe-and-update-recipe">5.6 Add to project, Edit recipe and Update recipe</h3>
+<p><strong>Add to project...</strong> (a button in a Converter tab, also <strong>Project &gt; Add picture to project...</strong>): adds the picture of
+the tab, with the options you set, as a new item.</p>
+<ol>
+<li>Open a picture in a Converter tab and set the options (Screen or Sprites tab) until the result looks right.</li>
+<li>Press <strong>Add to project...</strong>. A dialog asks for:<ul>
+<li><strong>Item name</strong>: the picture's name; a number is added if the name is taken (<code>balls2</code>).</li>
+<li><strong>Output file</strong>: default <code>assets/NAME.MBK</code> (the picture name in capitals, without spaces or other signs, cut to 8
+ characters; for example <code>balls_sheet.png</code> gives <code>assets/BALLS_SH.MBK</code>). It must be an Atari
+ name: up to 8 letters, a dot, up to 3 letters. Sprites end in <code>.MBK</code> or <code>.SPR</code>; screens in <code>.MBK</code>, <code>.PI1</code>, <code>.PAC</code> or
+ <code>.NEO</code>.</li>
+</ul>
+</li>
+<li><strong>OK</strong>: the picture is copied into the project's <code>art/</code> folder if it is not in the project yet (a number is added to
+   the name if a different file with that name is there). The settings are saved in <code>stos-toolkit.json</code>, and the item is
+   built at once. The tab now becomes that item's recipe tab (<code>name (recipe)</code>).</li>
+</ol>
+<p>If something is wrong (a bad name, a name that is already used), a message says why and the dialog comes back. A
+palette file used in the options must be inside the project folder, because the manifest only holds paths inside it.</p>
+<p><strong>Edit recipe</strong> (double-click an item, or <strong>Project &gt; Edit recipe of selected item</strong>): opens the item's source picture in
+a Converter tab called <code>name (recipe)</code>, with the settings from the manifest and on the right options tab (Screen or
+Sprites). If the recipe is already open, the workbench switches to its tab.</p>
+<ul>
+<li>A <code>copy</code> item has no recipe: its output file is opened instead.</li>
+<li>An item made of several pictures can only be edited in <code>stos-toolkit.json</code> (a message says so).</li>
+</ul>
+<p><strong>Update recipe</strong> (a button that replaces <strong>Add to project...</strong> in a recipe tab): saves the current options in the
+manifest and rebuilds the item. You must be on the same options tab as the item (Screen for a screen, Sprites for a
+sprite bank); otherwise a message tells you to switch.</p>
+<p>An ST screen (<code>.pi1</code>, <code>.neo</code>, <code>.pac</code>) can be a source too, for example to pack an old picture into a STOS bank.</p>
+</section><section><h2 id="6-the-sprite-editor">6. The sprite editor</h2>
+<p>Start it on its own with <code>.venv/bin/stos-toolkit sprite-editor [bank.MBK]</code>, or in the workbench (<strong>New sprite bank</strong>, or
+open a <code>.MBK</code> / <code>.SPR</code>).</p>
+<h3 id="61-the-window">6.1 The window</h3>
+<ul>
+<li><strong>Middle:</strong> the zoomed <strong>pixel grid</strong> of the current sprite. Transparent pixels show a grey checkerboard. Thin grid lines show the pixels (only at zoom 6 and more); stronger blue
+  lines show every 16 pixels (one "word", the unit STOS sprite widths are counted in). The <strong>hotspot</strong> is a red square
+  with a diagonal line.<ul>
+<li><strong>Zoom:</strong> hold <strong>Cmd</strong> (Ctrl on Windows and Linux) and turn the mouse wheel, or pinch on the trackpad. The pixel
+under the mouse stays where it is.</li>
+<li><strong>Move around:</strong> scroll as usual, or hold <strong>Space</strong> and drag with the left button (the pointer becomes a hand);
+dragging with the middle button does the same. Nothing is drawn while you move the view.</li>
+</ul>
+</li>
+<li><strong>Tools</strong> (top, two rows of five buttons): the drawing tools (section 6.3). The active tool is filled blue; hover a tool to see its key.</li>
+<li><strong>Sprites</strong> panel (left): the list of sprites with small pictures and <code>number  (width x height)</code>, and the buttons
+  <strong>New sprite...</strong>, <strong>Duplicate</strong>, <strong>Move up</strong>, <strong>Move down</strong>, <strong>Delete</strong> (section 6.5).</li>
+<li><strong>Palette and preview</strong> panel (right): the palette (section 6.4), <strong>Zoom</strong> (1 to 40; opening a bank picks the largest zoom that shows the whole sprite), the <strong>Grid</strong> check box,
+  an info line (<code>Sprite 1: 16x16 px   hotspot (0, 0)   colour 1</code>), the reminder that the left button draws and the right button erases, and the animation preview (section 6.6).</li>
+</ul>
+<p>The side panels can be moved, not closed. The window title is <code>STOS Sprite Editor - NAME</code>, with <code>*</code> when there are
+unsaved changes.</p>
+<h3 id="62-menus">6.2 Menus</h3>
+<div class="tip">Shortcuts are written as on the Mac (Cmd); on Windows and Linux use Ctrl (see section 4.2).</div>
+<p><strong>File</strong> menu (in the workbench, New and Open are the workbench's own; the rest is the same):</p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Shortcut</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>New bank</td>
+<td><kbd>Cmd</kbd><kbd>N</kbd></td>
+<td>a new bank with one empty 16x16 sprite and the default palette (asks first if there are unsaved changes)</td>
+</tr>
+<tr>
+<td>Open...</td>
+<td><kbd>Cmd</kbd><kbd>O</kbd></td>
+<td>open a <code>.MBK</code> / <code>.SPR</code> bank (asks first if there are unsaved changes)</td>
+</tr>
+<tr>
+<td>Save</td>
+<td><kbd>Cmd</kbd><kbd>S</kbd></td>
+<td>save to the same file; a new bank asks for a name (Save as)</td>
+</tr>
+<tr>
+<td>Save as...</td>
+<td><kbd>Cmd</kbd><kbd>Shift</kbd><kbd>S</kbd></td>
+<td>save under a new name. <strong>The extension decides:</strong> <code>.MBK</code> is written with the STOS bank header, <code>.SPR</code> without it</td>
+</tr>
+<tr>
+<td>Import PNG as new sprite...</td>
+<td></td>
+<td>add one PNG as a new sprite at the end of the list</td>
+</tr>
+<tr>
+<td>Import PNG sheet as sprites...</td>
+<td></td>
+<td>cut a PNG sheet into equal cells and add each cell as a sprite (section 6.7)</td>
+</tr>
+<tr>
+<td>Export sprite as PNG...</td>
+<td></td>
+<td>save the current sprite as a PNG (transparent where the sprite is transparent)</td>
+</tr>
+<tr>
+<td>Export all sprites as PNG sheet...</td>
+<td></td>
+<td>save all sprites as one PNG; asks how many sprites per row (default up to 8)</td>
+</tr>
+<tr>
+<td>Copy PALETTE line</td>
+<td></td>
+<td>copies <code>PALETTE $000,$777,...</code> of this bank, to paste into your STOS program (STOS does not read the bank's palette)</td>
+</tr>
+<tr>
+<td>Copy load and PALETTE lines</td>
+<td></td>
+<td>copies <code>load "C:\CODE\NAME.MBK"</code> and the PALETTE line; <code>C:\CODE</code> is where STOS Studio puts the files when you Run (change it by hand if you changed its <code>codeFolder</code> setting)</td>
+</tr>
+</tbody>
+</table>
+<p>When importing, every colour is snapped to the nearest colour of the bank's <strong>current palette</strong>, and pixels that are
+mostly transparent (alpha below 128) stay transparent. The width is padded to a multiple of 16 with transparent pixels.
+To import with a palette made for the picture, convert it in the converter first (section 7) and use <strong>Send to Sprite
+editor</strong>.</p>
+<p>The exported sheet has 1 pixel of space around and between the sprites, so you can import it again with margin 1 and
+spacing 1.</p>
+<p><strong>Edit</strong> menu:</p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Shortcut</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Undo</td>
+<td><kbd>Cmd</kbd><kbd>Z</kbd></td>
+<td>undo the last change (up to 100 steps). The menu says what it takes back, for example <em>Undo flip</em>, <em>Undo rectangle</em> or <em>Undo colour 5</em>; it is greyed out when there is nothing to undo</td>
+</tr>
+<tr>
+<td>Redo</td>
+<td><kbd>Cmd</kbd><kbd>Shift</kbd><kbd>Z</kbd></td>
+<td>redo what you undid; named the same way (<em>Redo flip</em>)</td>
+</tr>
+<tr>
+<td>Select all</td>
+<td><kbd>Cmd</kbd><kbd>A</kbd></td>
+<td>select the whole sprite</td>
+</tr>
+<tr>
+<td>Deselect</td>
+<td><kbd>Esc</kbd></td>
+<td>remove the selection box</td>
+</tr>
+<tr>
+<td>Copy</td>
+<td><kbd>Cmd</kbd><kbd>C</kbd></td>
+<td>copy the selected pixels</td>
+</tr>
+<tr>
+<td>Cut</td>
+<td><kbd>Cmd</kbd><kbd>X</kbd></td>
+<td>copy the selected pixels and make them transparent</td>
+</tr>
+<tr>
+<td>Paste</td>
+<td><kbd>Cmd</kbd><kbd>V</kbd></td>
+<td>paste (section 6.3, Select)</td>
+</tr>
+<tr>
+<td>Delete selection</td>
+<td><kbd>Backspace</kbd></td>
+<td>make the selected pixels transparent</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Sprite</strong> menu (changes the whole sprite):</p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Shortcut</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Flip horizontally</td>
+<td></td>
+<td>mirror the sprite left to right</td>
+</tr>
+<tr>
+<td>Flip vertically</td>
+<td></td>
+<td>mirror the sprite top to bottom</td>
+</tr>
+<tr>
+<td>Shift left / right / up / down (wraps around)</td>
+<td><kbd>Cmd</kbd><kbd>Left</kbd> / Right / Up / Down</td>
+<td>move all pixels by one; what falls off one edge comes back at the other</td>
+</tr>
+<tr>
+<td>Resize...</td>
+<td></td>
+<td>one dialog for the width in 16-pixel words (1 to 20) and the height in rows (1 to 255), with the size in pixels shown under the fields. The top-left part is kept; new space is transparent.</td>
+</tr>
+<tr>
+<td>Clear</td>
+<td></td>
+<td>make the whole sprite transparent</td>
+</tr>
+</tbody>
+</table>
+<p>Undo covers drawing, the palette, the hotspot and the sprite list (add, duplicate, delete, move, import).</p>
+<h3 id="63-tools">6.3 Tools</h3>
+<p>Pick a tool in the toolbar or with its key. One tool is active at a time. With most tools the <strong>left</strong> mouse button draws
+in the selected colour and the <strong>right</strong> button erases (makes pixels transparent).</p>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Key</th>
+<th>Left button</th>
+<th>Right button</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pencil</td>
+<td><kbd>B</kbd></td>
+<td>draw pixels; dragging draws a connected line</td>
+<td>erase pixels</td>
+</tr>
+<tr>
+<td>Line</td>
+<td><kbd>L</kbd></td>
+<td>drag from start to end; you see the line while dragging</td>
+<td>erase along a line</td>
+</tr>
+<tr>
+<td>Rectangle</td>
+<td><kbd>R</kbd></td>
+<td>drag a rectangle outline</td>
+<td>erase an outline</td>
+</tr>
+<tr>
+<td>Filled rectangle</td>
+<td><kbd>Shift</kbd><kbd>R</kbd></td>
+<td>drag a filled rectangle</td>
+<td>erase a filled area</td>
+</tr>
+<tr>
+<td>Ellipse</td>
+<td><kbd>E</kbd></td>
+<td>drag an ellipse outline inside the box</td>
+<td>erase an outline</td>
+</tr>
+<tr>
+<td>Filled ellipse</td>
+<td><kbd>Shift</kbd><kbd>E</kbd></td>
+<td>drag a filled ellipse</td>
+<td>erase a filled area</td>
+</tr>
+<tr>
+<td>Fill</td>
+<td><kbd>G</kbd></td>
+<td>flood fill the area of the same colour (transparent counts as its own colour)</td>
+<td>fill with transparency</td>
+</tr>
+<tr>
+<td>Pick colour</td>
+<td><kbd>I</kbd></td>
+<td>take the colour of the clicked pixel as the drawing colour</td>
+<td>(same)</td>
+</tr>
+<tr>
+<td>Select</td>
+<td><kbd>S</kbd></td>
+<td>drag a box to select; drag <strong>inside</strong> the box to move those pixels</td>
+<td>(same)</td>
+</tr>
+<tr>
+<td>Hotspot</td>
+<td><kbd>H</kbd></td>
+<td>click to put the hotspot on that pixel</td>
+<td>(same)</td>
+</tr>
+</tbody>
+</table>
+<p>More about <strong>Select</strong>:</p>
+<ul>
+<li>Moving a selection leaves transparency where the pixels were, and the box always stays inside the sprite.</li>
+<li><strong>Paste</strong> puts the copied pixels at the top-left corner of the current selection (or at the top-left of the sprite),
+  selects them and switches to the Select tool, so you can drag them where you want. Transparent pixels of what you
+  paste leave the pixels underneath alone. Anything that does not fit is cut off.</li>
+<li>You can paste into another sprite of the bank, and into another bank opened in the same window (the stand-alone
+  editor's File &gt; Open). Each Sprites tab of the workbench has its own clipboard, and it is not the Mac clipboard.</li>
+<li>Choosing another sprite in the list removes the selection.</li>
+</ul>
+<h3 id="64-the-palette">6.4 The palette</h3>
+<p>16 colours in a 4 x 4 grid, numbered 0 to 15; the selected one has a yellow frame.</p>
+<ul>
+<li><strong>Click</strong> a colour to draw with it.</li>
+<li><strong>Double-click</strong> a colour to change it: the ST colour picker opens with three sliders (Red, Green, Blue), each from
+  0 to 7 like the ST's 3 bits per channel, a big swatch and the colour as STOS writes it (<code>$742</code>). Every colour you can
+  pick is a colour the ST can show. <strong>Set colour</strong> applies it; this can be undone.</li>
+<li>Colour 0 is the STOS screen background. Transparent pixels are not colour 0 in the editor; they are their own thing,
+  drawn with the checkerboard (and erased with the right button).</li>
+</ul>
+<p>A <code>.SPR</code> mouse file without a palette opens with the default palette.</p>
+<h3 id="65-the-sprite-list">6.5 The sprite list</h3>
+<ul>
+<li>Click a sprite to edit it.</li>
+<li><strong>New sprite...</strong>: one dialog asks for the width in 16-pixel words (1 to 20, start 1) and the height in rows
+  (1 to 255, start 16), and shows the size in pixels; the new, empty sprite is added at the end.</li>
+<li><strong>Duplicate</strong>: a copy right after the current sprite.</li>
+<li><strong>Delete</strong>: removes the current sprite.</li>
+<li><strong>Move up</strong> / <strong>Move down</strong>: changes the order. The order gives the image numbers in STOS; the list counts from 1, like
+  STOS (list number 1 is <code>SPRITE n,x,y,1</code>).</li>
+</ul>
+<p>All of these can be undone.</p>
+<h3 id="66-animation-preview">6.6 Animation preview</h3>
+<p>Plays a range of sprites as an animation.</p>
+<ul>
+<li><strong>From</strong> / <strong>to</strong>: the first and last sprite of the range (list numbers, from 1).</li>
+<li><strong>fps</strong>: frames per second, 1 to 60 (start 8).</li>
+<li><strong>Play</strong> / <strong>Stop</strong>.</li>
+</ul>
+<p>Every frame is drawn with its <strong>hotspot on the same point</strong> (a red dot), like STOS draws a sprite at one x, y. The
+preview zooms (1 to 4 times) and places the frames so that all frames of the range fit, also when the hotspot is at the
+feet. So you can check that the hotspots of an animation line up.</p>
+<h3 id="67-the-import-png-sheet-dialog">6.7 The "Import PNG sheet" dialog</h3>
+<p>Shows the size of the picture and asks:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Range</th>
+<th>Start value</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cell width</td>
+<td>1 to 4080</td>
+<td>16</td>
+<td>width of one cell in pixels</td>
+</tr>
+<tr>
+<td>Cell height</td>
+<td>1 to 255</td>
+<td>16 (or the picture height if smaller)</td>
+<td>height of one cell</td>
+</tr>
+<tr>
+<td>Margin (edge)</td>
+<td>0 to 64</td>
+<td>0</td>
+<td>empty space around the edge of the sheet</td>
+</tr>
+<tr>
+<td>Spacing (between)</td>
+<td>0 to 64</td>
+<td>0</td>
+<td>empty space between the cells</td>
+</tr>
+<tr>
+<td>Skip empty (fully transparent) cells</td>
+<td>on / off</td>
+<td>on</td>
+<td>do not add cells with nothing visible</td>
+</tr>
+</tbody>
+</table>
+<p>The line <strong>Grid: N cells</strong> shows how many whole cells fit. Only whole cells are used, row by row. If no cell has visible
+pixels, a message says so. The new sprites are added at the end of the list, and the first of them is selected.</p>
+<p>For sheets that are not on a grid, use the converter's <strong>Find sprites automatically</strong> (section 7.3) and then <strong>Send to
+Sprite editor</strong>.</p>
+</section><section><h2 id="7-the-picture-converter">7. The picture converter</h2>
+<p>Start it on its own with <code>.venv/bin/stos-toolkit converter [picture]</code>, or in the workbench (<strong>New converter</strong>,
+<strong>Convert a picture...</strong>, or open a picture or ST screen). Topic page: <a href="https://github.com/dimfilhub/STOS-Toolkit/blob/main/docs/converter-window.md">converter-window.md</a>.</p>
+<p>It turns a picture into an <strong>ST screen</strong> (tab <strong>Screen</strong>) or a <strong>sprite bank</strong> (tab <strong>Sprites</strong>). Every change of an
+option converts again after a short pause, so the result always matches the options.</p>
+<h3 id="71-the-window">7.1 The window</h3>
+<ul>
+<li><strong>Left:</strong> the options, in two tabs: <strong>Screen</strong> and <strong>Sprites</strong>. The tab you choose decides what you make.</li>
+<li><strong>Middle:</strong> the <strong>Original</strong> (always fitted to its pane) and the <strong>Result</strong>. <strong>Zoom</strong> sets the zoom of the result:
+  <code>fit</code> or 1 to 8. Screens start at <code>fit</code>, sprites at 3. A screen is shown as the ST will show it; sprites are shown on
+  colour 0, like STOS shows them.</li>
+<li><strong>Below:</strong> an info line (sizes, colours used, or an error in red), then the buttons <strong>Open picture...</strong>, <strong>Save...</strong>,
+  <strong>Copy PALETTE line</strong>, <strong>Send to Sprite editor</strong> (workbench, Sprites tab only), <strong>Add to project...</strong> or <strong>Update
+  recipe</strong> (workbench, with a project open), and the 16 colours of the result.</li>
+</ul>
+<p>Open a picture with <strong>Open picture...</strong>, File &gt; Open picture..., or by dropping it on the window (the stand-alone window
+uses only the first dropped file; the workbench opens each in its own tab). Pictures: PNG, JPEG, BMP, GIF, TIFF, and
+also ST screens (<code>.neo</code>, <code>.pi1</code>, <code>.pac</code>, packed <code>.mbk</code>) when given on the command line, dropped, or opened in the
+workbench.</p>
+<h3 id="72-screen-options">7.2 Screen options</h3>
+<p>The window shows plain words; the command line uses the short names in the <em>Choices</em> column (the same ones the manifest uses).</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Choices</th>
+<th>Start value</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Size (<code>--fit</code>)</td>
+<td>fit, fill, stretch, center</td>
+<td>fit</td>
+<td><em>Keep proportions, bars at the sides</em> (fit); <em>Keep proportions, crop the edges</em> (fill); <em>Stretch to the whole screen</em> (stretch); <em>No scaling, centre it</em> (center)</td>
+</tr>
+<tr>
+<td>Dithering</td>
+<td>none, floyd, ordered</td>
+<td>floyd</td>
+<td><em>No dithering</em>, <em>Floyd-Steinberg</em>, <em>Ordered (a fixed pattern)</em>: how missing colours are mixed (see section 7.5)</td>
+</tr>
+<tr>
+<td>Most colours</td>
+<td>1 to 16</td>
+<td>16</td>
+<td>the most colours the palette may have</td>
+</tr>
+<tr>
+<td>Bar colour</td>
+<td>a colour button (opens the ST colour picker)</td>
+<td>#000000</td>
+<td>the colour of the bars (and of transparent parts)</td>
+</tr>
+<tr>
+<td>Palette from</td>
+<td>auto, or <strong>From file...</strong></td>
+<td>auto</td>
+<td>auto picks the best colours; <strong>From file...</strong> takes the palette of a <code>.mbk</code>, <code>.spr</code>, <code>.neo</code>, <code>.pi1</code> or indexed <code>.png</code>; <strong>Auto</strong> goes back</td>
+</tr>
+<tr>
+<td>Always include</td>
+<td>text, e.g. <code>#ffffff, #000000</code></td>
+<td>empty</td>
+<td>colours that must be in the palette (<code>--include</code>)</td>
+</tr>
+</tbody>
+</table>
+<p>The result is always a low-resolution screen, 320x200 with 16 colours.</p>
+<h3 id="73-sprites-options">7.3 Sprites options</h3>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Choices</th>
+<th>Start value</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cut a sheet into cells</td>
+<td>on / off</td>
+<td>off</td>
+<td>cut the picture into a grid of equal cells</td>
+</tr>
+<tr>
+<td>Cell width / Cell height</td>
+<td>1 to 2000 / 1 to 255</td>
+<td>32 / 32</td>
+<td>size of one cell (only with the grid)</td>
+</tr>
+<tr>
+<td>Margin / Spacing</td>
+<td>0 to 64</td>
+<td>0 / 0</td>
+<td>space around the edge / between cells (only with the grid)</td>
+</tr>
+<tr>
+<td>Skip empty cells</td>
+<td>on / off</td>
+<td>on</td>
+<td>leave out cells with nothing visible (only with the grid)</td>
+</tr>
+<tr>
+<td>Find sprites automatically</td>
+<td>on / off</td>
+<td>off</td>
+<td><strong>auto-slice</strong>: find the sprites by the empty space between them (section 7.4)</td>
+</tr>
+<tr>
+<td>Gap (pixels)</td>
+<td>1 to 64</td>
+<td>4</td>
+<td>only with auto-slice: the empty space that separates two sprites</td>
+</tr>
+<tr>
+<td>Ignore specks under</td>
+<td>1 to 100000</td>
+<td>1</td>
+<td>only with auto-slice: the smallest sprite, in visible pixels</td>
+</tr>
+<tr>
+<td>Transparent colour</td>
+<td>on / off, and a colour button</td>
+<td>off, #ff00ff</td>
+<td>that exact colour becomes transparent (for pictures without alpha)</td>
+</tr>
+<tr>
+<td>Trim empty space</td>
+<td>on / off</td>
+<td>off</td>
+<td>cut empty space around the sprites, the same cut for all</td>
+</tr>
+<tr>
+<td>Same size for all (<code>--align</code>)</td>
+<td>none, center, top, bottom, left, right, top-left, top-right, bottom-left, bottom-right</td>
+<td>none</td>
+<td><em>No: keep each size</em>, or give all sprites the size of the biggest, placed as chosen; <code>bottom</code> = the feet on one line</td>
+</tr>
+<tr>
+<td>Hotspot</td>
+<td>topleft, center, bottom</td>
+<td>topleft</td>
+<td>the hotspot of every sprite: <em>Top left</em>, <em>Centre</em>, <em>Bottom centre (the feet)</em>. A recipe from the manifest can also have <code>x,y</code>; it then shows in the list.</td>
+</tr>
+<tr>
+<td>Dithering</td>
+<td>none, floyd, ordered</td>
+<td>none</td>
+<td>as for screens; small sprites usually look better without</td>
+</tr>
+<tr>
+<td>Most colours</td>
+<td>1 to 16</td>
+<td>16</td>
+<td>the most colours</td>
+</tr>
+<tr>
+<td>Background (colour 0)</td>
+<td>a colour button</td>
+<td>#000000</td>
+<td>colour 0 = the STOS screen background. <strong>Right-click</strong> the button for <strong>none</strong>: no colour is reserved, the darkest colour comes first</td>
+</tr>
+<tr>
+<td>Palette from</td>
+<td>auto, or <strong>From file...</strong></td>
+<td>auto</td>
+<td>as for screens; also a <code>.mbk</code> / <code>.spr</code> sprite bank, to match sprites you already have</td>
+</tr>
+<tr>
+<td>Always include</td>
+<td>text</td>
+<td>empty</td>
+<td>colours that must be in the palette</td>
+</tr>
+</tbody>
+</table>
+<p>How the picture is cut:</p>
+<ul>
+<li>
+<p><strong>Cut a sheet into cells</strong> and <strong>Find sprites automatically</strong> exclude each other: checking one unchecks the other. The
+  fields that do not belong to the chosen way are greyed out.</p>
+</li>
+<li>
+<p>With <strong>neither</strong> checked, the whole picture becomes <strong>one</strong> sprite.</p>
+</li>
+<li>With the grid, the cells are drawn over the original; with auto-slice, the sprites that were found are boxed on the
+  original (light blue lines).</li>
+</ul>
+<h3 id="74-auto-slice-find-sprites-automatically">7.4 Auto-slice: Find sprites automatically</h3>
+<p>For sprite sheets that are not on a grid, such as sheets ripped from a game, where the sprites have different sizes.
+The sheet is cut into rows at the empty horizontal lines, and each row into sprites at the empty vertical lines. The
+sprites come out in reading order: top to bottom, left to right.</p>
+<ul>
+<li>The sheet needs <strong>transparency</strong>: an alpha channel, or <strong>Transparent colour</strong> set to the background colour.</li>
+<li><strong>Gap</strong>: raise it if one sprite is cut in two (a thin arm, a flying hat or a spark closer than the gap stays with its
+  sprite); lower it if two sprites are joined.</li>
+<li><strong>Ignore specks under</strong>: raise it to drop stray dots or a credit line.</li>
+<li><strong>Same size for all</strong> <code>Yes, on the bottom edge</code> together with <strong>Hotspot</strong> <code>Bottom centre</code> makes all frames the same size with the feet on one line,
+  so an animation does not jump.</li>
+<li>Limits: a sprite whose parts are further apart than the gap is split. <em>Same size for all</em> only looks at the edges of the
+  pictures, so in a frame with an arm reaching out the body may shift; fix those hotspots in the sprite editor.</li>
+</ul>
+<p>The same on the command line: <code>--auto</code>, <code>--gap</code>, <code>--min-pixels</code>, <code>--align</code> (section 3.6). Recipes keep these settings as
+<code>auto</code>, <code>gap</code>, <code>min_pixels</code> and <code>align</code>. More: <a href="https://github.com/dimfilhub/STOS-Toolkit/blob/main/docs/png-to-sprites.md">png-to-sprites.md</a>.</p>
+<div class="note"><strong>Status:</strong> auto-slice works and is tested, but it has not been tried in STOS/Hatari yet.</div>
+<h3 id="75-palette-snapping-and-dithering">7.5 Palette snapping and dithering</h3>
+<ul>
+<li><strong>Palette snapping:</strong> the ST shows 16 colours at a time out of 512. The converter picks up to 16 colours (or takes
+  them from a file), snaps every colour to the ST's 3 bits per channel, and maps every pixel to one of them.</li>
+<li><strong>Always include</strong> makes sure some colours are in the palette. Without it, small details (thin white lines, text) can
+  lose their colour because there are few pixels of it.</li>
+<li><strong>Dithering</strong> mixes two colours in a pattern to fake a colour that is not in the palette:<ul>
+<li><code>none</code>: every pixel gets the nearest colour (clean, but gradients get bands);</li>
+<li><code>floyd</code> (Floyd-Steinberg): spreads the error to the neighbours (smooth, a bit noisy);</li>
+<li><code>ordered</code>: a regular 4x4 pattern (the classic look).</li>
+</ul>
+</li>
+<li>The STE's extra colour bit is not used yet: colours are ST colours.</li>
+</ul>
+<h3 id="76-saving-and-output-formats">7.6 Saving and output formats</h3>
+<p><strong>Save...</strong> (also File &gt; Save..., <kbd>Cmd</kbd><kbd>S</kbd>) writes the result. <strong>The extension you type decides the format.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Options tab</th>
+<th>Formats</th>
+<th>Default name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Screen</td>
+<td><code>.PI1</code> (DEGAS), <code>.NEO</code> (NEOchrome), <code>.PAC</code> (STOS packed screen), <code>.MBK</code> (STOS bank 5 with the packed screen)</td>
+<td>the picture's name with <code>.PI1</code></td>
+</tr>
+<tr>
+<td>Sprites</td>
+<td><code>.MBK</code> (sprite bank with the STOS bank header), <code>.SPR</code> (without it)</td>
+<td>the picture's name with <code>.MBK</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>
+<p><strong>Copy PALETTE line</strong> puts a line like <code>PALETTE $000,$200,...</code> on the clipboard, ready to paste into a STOS program
+  (section 10).</p>
+</li>
+<li>
+<p>When an option is wrong (an unreadable palette file, a bad Always include text), the message shows in red and <strong>Save</strong>
+  and <strong>Copy PALETTE line</strong> are disabled until it is fixed. The window never shows a half-converted result.</p>
+</li>
+<li>The stand-alone window has a File menu with <strong>Open picture...</strong> (<kbd>Cmd</kbd><kbd>O</kbd>) and <strong>Save...</strong> (<kbd>Cmd</kbd><kbd>S</kbd>).</li>
+</ul>
+<p>Formats in detail: <a href="https://github.com/dimfilhub/STOS-Toolkit/blob/main/docs/screen-formats.md">screen-formats.md</a>, <a href="https://github.com/dimfilhub/STOS-Toolkit/blob/main/docs/packed-screens.md">packed-screens.md</a>,
+<a href="https://github.com/dimfilhub/STOS-Toolkit/blob/main/docs/mbk-format.md">mbk-format.md</a>.</p>
+</section><section><h2 id="8-a-stos-project-folders-and-files">8. A STOS project: folders and files</h2>
+<p>A typical project, made by STOS Studio and the Toolkit together:</p>
+<pre><code>MyGame/
+  main.stos             your program (STOS Studio; the Toolkit never touches it)
+  stos-toolkit.json     the manifest: the items and their recipes (commit it to git)
+  art/                  source pictures (PNG sheets, title pictures, ...)
+  assets/               the built Atari files: BALLS.MBK, TITLE.MBK, ... (STOS Studio copies them to the ST drive)
+  .stos-toolkit/        the Toolkit's notes about the last build (state.json; safe to delete; not for git)
+  .gitignore            if you use git: add the line  .stos-toolkit/
+</code></pre>
+<ul>
+<li><code>stos-toolkit build --init</code>, <strong>Project &gt; New project...</strong> and the "Create the Toolkit files here?" question make
+  <code>stos-toolkit.json</code>, <code>art/</code> and <code>assets/</code> (or another assets folder name).</li>
+<li>The folder names are remembered in the manifest (<code>"art_folder"</code>, <code>"assets_folder"</code>) only when they differ from <code>art</code>
+  and <code>assets</code>.</li>
+<li>Item types: <code>sprites</code> (a picture or pictures to a <code>.MBK</code> / <code>.SPR</code>), <code>screen</code> (a picture to <code>.NEO</code> / <code>.PI1</code> / <code>.PAC</code> /
+  <code>.MBK</code>) and <code>copy</code> (a file copied as it is, for example music).</li>
+<li>Output names must be Atari names (8 letters, a dot, 3 letters), and all paths stay inside the project folder.</li>
+<li>If you delete <code>.stos-toolkit/</code>, the next build cannot tell what it made before, so existing outputs show as <code>not built
+  by this project</code> until you rebuild them (with <code>--force</code>, or <strong>Yes</strong> in the workbench).</li>
+</ul>
+<p>All the manifest keys and settings, with an example: <a href="https://github.com/dimfilhub/STOS-Toolkit/blob/main/docs/project-manifest.md">project-manifest.md</a>.</p>
+</section><section><h2 id="9-working-with-stos-studio">9. Working with STOS Studio</h2>
+<p><a href="https://github.com/dimfilhub/STOS-Studio">STOS Studio</a> is the VS Code extension that writes, builds and runs STOS
+programs (in Hatari). The Toolkit makes the graphics. Each works without the other; together:</p>
+<ul>
+<li>In STOS Studio, set the Toolkit folder. STOS Studio then starts the Toolkit through <code>stos-toolkit</code>, and uses
+  <code>stos-toolkit list --json</code> to know the tools.</li>
+<li><strong>Open workbench (STOS-Toolkit)</strong> (a command, also in the Explorer menu) runs <code>stos-toolkit workbench --project
+  &lt;your project&gt; --assets-folder &lt;its assets folder&gt;</code> (section 5.2).</li>
+<li><strong>Run</strong> in STOS Studio first runs <code>stos-toolkit build</code> when the project has a <code>stos-toolkit.json</code> (setting
+  <code>stosStudio.buildToolkitGraphics</code>), then copies the assets folder onto the emulated drive. STOS Studio never uses
+  <code>--force</code>: a file you edited by hand is never overwritten; Studio asks whether to run anyway.</li>
+<li>STOS Studio also has the commands <strong>Build graphics (STOS-Toolkit)</strong> and <strong>Show graphics status (STOS-Toolkit)</strong>.</li>
+<li>A STOS Studio project needs its own <code>main.stos</code>: create the project with <em>STOS Studio: New STOS project...</em> first,
+  then add the Toolkit part.</li>
+</ul>
+<p>What the Toolkit does <strong>not</strong> do: convert <code>.stos</code> files or run Hatari. That is STOS Studio's job.</p>
+<p>Still to do on the STOS Studio side (see its TODO): an "Open sprite editor" command and an Explorer right-click on
+<code>.mbk</code> / <code>.spr</code> files.</p>
+</section><section><h2 id="10-using-the-results-in-stos">10. Using the results in STOS</h2>
+<p><strong>STOS does not take a sprite palette from the bank by itself.</strong> <code>GET SPRITE PALETTE</code> / <code>GET PALETTE (1)</code> do not read
+it. Put the printed (or copied) <code>PALETTE $...</code> line in your program instead:</p>
+<pre><code>10 MODE 0 : CURS OFF : FLASH OFF : HIDE
+20 LOAD &quot;BALLS.MBK&quot;
+30 PALETTE $000,$200,$300,$400,$411,$511,$611,$622,$777,$000,$000,$000,$000,$000,$000,$000
+40 FOR I=1 TO 4 : SPRITE 1,160,150,I : WAIT 8 : NEXT I
+50 GOTO 40
+</code></pre>
+<p>(This is the tested program for <code>testdata/BALLS.MBK</code>; your own bank gets its own <code>PALETTE</code> line. The sprite editor's list
+uses the same image numbers as STOS, from 1.)</p>
+<p>A screen in <code>.PI1</code> / <code>.NEO</code> loads into a screen bank, and there <code>GET PALETTE</code> works:</p>
+<pre><code>10 MODE 0 : CURS OFF : FLASH OFF : HIDE
+20 RESERVE AS SCREEN 5
+30 LOAD &quot;TITLE.PI1&quot;,5
+40 GET PALETTE (5)
+50 SCREEN COPY 5 TO PHYSIC
+60 WAIT KEY
+</code></pre>
+<p>A packed screen in a <code>.MBK</code> bank is shown with <code>LOAD "TITLE.MBK"</code> and <code>UNPACK 5,PHYSIC</code>; set its colours with a
+<code>PALETTE $...</code> line. Tested programs: <a href="https://github.com/dimfilhub/STOS-Toolkit/blob/main/docs/screen-formats.md">screen-formats.md</a>, <a href="https://github.com/dimfilhub/STOS-Toolkit/blob/main/docs/packed-screens.md">packed-screens.md</a>,
+<code>testdata/README.md</code>.</p>
+</section><section><h2 id="11-what-is-not-finished-yet">11. What is not finished yet</h2>
+<ul>
+<li><strong>Not built yet:</strong> tile / map editor (with export to a bank or <code>DATA</code> lines, and Tiled TMX import), font editor, data
+  generators (sine tables and other <code>DATA</code> lines), WAV sample converter, a build-and-run script, tracker music import.</li>
+<li><strong>Double-click app</strong> for macOS, Windows and Linux: planned, still being decided (section 2).</li>
+<li><strong>Formats:</strong> medium and high resolution screens cannot be written (only read by <code>screen-to-png</code> from packed
+  pictures); converters only make full 320x200 screens; STE colours are not used; the icon and mouse pointer sections
+  of banks, music and font banks are kept as raw bytes only; the compiler's picture banks (PICLOW/PICHI) are not
+  understood.</li>
+<li><strong>Projects:</strong> no item types for music, data or maps yet (use <code>copy</code>); one bank cannot be merged from several banks;
+  items cannot be removed or renamed from the panel (edit <code>stos-toolkit.json</code>); items made of several pictures can only
+  be edited in the manifest.</li>
+<li><strong>Workbench:</strong> no shared palette across tabs; only one hand-off (converter sprites to the sprite editor).</li>
+<li><strong>Sprite editor ideas:</strong> STE palette, trim-to-content when importing.</li>
+<li><strong>Converter ideas:</strong> several pictures as sprite frames in the window, a before/after slider, remembering the last
+  folder and options.</li>
+<li><strong>Not tried by the author yet:</strong> auto-slice in STOS/Hatari and on screen.</li>
+</ul>
+</section><section><h2 id="12-troubleshooting-and-faq">12. Troubleshooting and FAQ</h2>
+<p><strong><code>stos-toolkit: command not found</code>.</strong>
+Use the full path <code>.venv/bin/stos-toolkit</code> from the Toolkit folder, or install first (section 2). Without the command,
+<code>.venv/bin/python -m stos_toolkit &lt;tool&gt;</code> works too.</p>
+<p><strong><code>stos-toolkit workbench --help</code> tries to open a file called <code>--help</code>.</strong>
+The window tools have no <code>--help</code>; their arguments are in sections 3.2 to 3.4.</p>
+<p><strong>My sprites have the wrong colours in STOS.</strong>
+STOS does not read the sprite palette from the bank. Put the <code>PALETTE $...</code> line in your program (section 10). Get it
+from the converter (<strong>Copy PALETTE line</strong>) or from the output of <code>png-to-sprites</code>.</p>
+<p><strong>The whole STOS screen turned red (or another colour) when my sprites appeared.</strong>
+Colour 0 is the screen background. Keep colour 0 black (the default <strong>Colour 0</strong> / <code>--background</code>), or choose the
+background colour you want.</p>
+<p><strong>The build says <code>EDITED</code> / the panel says <code>edited by hand</code>, and nothing is rebuilt.</strong>
+You (or another program) changed the built file after the last build. The Toolkit protects that work. To throw the
+edits away, choose <strong>Overwrite files</strong> in the "Overwrite changed files?" question of the workbench, or run <code>stos-toolkit build --force</code>. To keep them,
+leave it, or give the item another output name.</p>
+<p><strong>The build says <code>EXISTS</code> / <code>not built by this project</code>.</strong>
+A file with the output name is there, but this project did not make it (or <code>.stos-toolkit/</code> was deleted). Rebuild with
+<strong>Yes</strong> / <code>--force</code> if you want the Toolkit's version.</p>
+<p><strong>"manifest problem" or "unknown key" when the project opens.</strong>
+<code>stos-toolkit.json</code> has a mistake. Typos are errors, not ignored; the message lists the valid keys. Fix the file and
+press <strong>Refresh</strong> (F5). See <a href="https://github.com/dimfilhub/STOS-Toolkit/blob/main/docs/project-manifest.md">project-manifest.md</a>.</p>
+<p><strong>The output name is refused.</strong>
+Use an Atari name: up to 8 letters, a dot, up to 3 letters (<code>BALLS.MBK</code>), with the right extension for the item type.</p>
+<p><strong>Auto-slice cuts one sprite in two / joins two sprites.</strong>
+Raise / lower <strong>Gap</strong> (<code>--gap</code>). Check the boxes on the original in the converter, or use <code>--preview</code>.</p>
+<p><strong>Auto-slice finds one big sprite (the whole sheet).</strong>
+The sheet has no transparency. Turn on <strong>Transparent colour</strong> (<code>--transparent '#rrggbb'</code>) with the background colour.</p>
+<p><strong>My sprite is wider than my picture.</strong>
+STOS sprite widths are multiples of 16 pixels; the extra pixels on the right are transparent.</p>
+<p><strong>Thin lines or small text lost their colour.</strong>
+Add the colour to <strong>Always include</strong> (<code>--include</code>).</p>
+<p><strong>The workbench opens a project I do not want at start.</strong>
+Use <strong>Project &gt; Close project</strong>; then it is forgotten.</p>
+<p><strong>Converted screen looks squashed or has bars.</strong>
+Change <strong>Size</strong> (<code>--fit</code>): <code>fill</code> (<em>Keep proportions, crop the edges</em>) crops instead of adding bars, <code>stretch</code> fills the screen and ignores the proportions.</p>
+<p><strong>Can I convert to medium or high resolution?</strong>
+Not yet (section 11).</p>
+<p><strong>Some tests are skipped.</strong>
+They need real STOS files from your STOS folder; set <code>STOS_SAMPLES</code> to it (section 2).</p></section></body></html>

@@ -1,0 +1,14 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+
+# macOS
+.DS_Store
+
+# Made from a real STOS bank, never committed (see testdata/README.md)
+testdata/DROIDEDT.MBK

@@ -1,0 +1,27 @@
+[project]
+name = "stos-toolkit"
+version = "0.1.0"
+description = "Tools for developing games in STOS BASIC (Atari ST)"
+requires-python = ">=3.10"
+license = "MIT"
+readme = "README.md"
+dependencies = [
+    "PySide6-Essentials",   # Qt GUI (the smaller half of PySide6: widgets, GUI, core)
+    "Pillow",               # image loading / saving
+]
+
+[project.scripts]
+stos-toolkit = "stos_toolkit.cli:main"
+
+[project.optional-dependencies]
+dev = ["pytest", "markdown"]      # markdown: scripts/build_manual.py
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+stos_toolkit = ["fonts/*", "help/*"]      # the bundled font and its licence, the manual shown by Help
