@@ -19,6 +19,12 @@ made by the Toolkit itself.
 
 Planned: tile/map editor, font editor, data generators, sample converter.
 
+## Example project
+[MYTH INVADERS](https://github.com/dimfilhub/MythInvaders) is a small game whose sprites and title screen are built by the Toolkit from PNG files,
+through a `stos-toolkit.json` manifest. It comes with a step-by-step tutorial on the whole graphics pipeline.
+
+[![MYTH INVADERS running in Hatari](https://raw.githubusercontent.com/dimfilhub/MythInvaders/main/docs/img/gameplay.png)](https://github.com/dimfilhub/MythInvaders)
+
 ## Install
 Needs Python 3.10 or newer. Tested on macOS.
 
