@@ -438,7 +438,8 @@ runs):
   or the `--assets-folder` name). Your other files (such as `main.stos`) are not touched. **No** opens the workbench
   without a project.
 - If the project has a `.gitignore` that does not list `.stos-toolkit/` (the Toolkit's small state folder), a second
-  question offers to add that line. The Toolkit never creates a `.gitignore` itself.
+  question offers to add that line. Say **Yes** only if your built files are not committed either (section 8). The
+  Toolkit never creates a `.gitignore` itself.
 - **New project...** asks the same `.gitignore` question.
 
 ### 5.3 The panel
@@ -792,8 +793,8 @@ MyGame/
   stos-toolkit.json     the manifest: the items and their recipes (commit it to git)
   art/                  source pictures (PNG sheets, title pictures, ...)
   assets/               the built Atari files: BALLS.MBK, TITLE.MBK, ... (STOS Studio copies them to the ST drive)
-  .stos-toolkit/        the Toolkit's notes about the last build (state.json; safe to delete; not for git)
-  .gitignore            if you use git: add the line  .stos-toolkit/
+  .stos-toolkit/        the Toolkit's notes about the last build (state.json; safe to delete)
+  .gitignore            if you use git: see below for .stos-toolkit/
 ```
 
 - `stos-toolkit build --init`, **Project > New project...** and the "Create the Toolkit files here?" question make
@@ -805,6 +806,9 @@ MyGame/
 - Output names must be Atari names (8 letters, a dot, 3 letters), and all paths stay inside the project folder.
 - If you delete `.stos-toolkit/`, the next build cannot tell what it made before, so existing outputs show as `not built
   by this project` until you rebuild them (with `--force`, or **Yes** in the workbench).
+- With git, treat `.stos-toolkit/` the same way as the built files. If you commit `assets/` (so others can run the game
+  without building it), commit `.stos-toolkit/` too: without it a fresh clone shows every output as `not built by this
+  project` and refuses to rebuild it after an edit. If `assets/` is in `.gitignore`, add `.stos-toolkit/` there as well.
 
 All the manifest keys and settings, with an example: [project-manifest.md](project-manifest.md).
 

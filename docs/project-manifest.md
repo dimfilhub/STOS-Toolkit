@@ -63,7 +63,10 @@ with what it remembered from the last build (`.stos-toolkit/state.json`, safe to
 So work you did by hand in an editor is never overwritten by accident. Files are written safely (a temp file, then renamed), so a
 failing item leaves its old output untouched, and one failing item does not stop the others.
 
-Add `.stos-toolkit/` to your project's `.gitignore` if you use git (the manifest itself should be committed).
+If you use git, commit the manifest. Treat `.stos-toolkit/` the same way as the built files:
+- If you commit the built files (so others can run the game without building it), commit `.stos-toolkit/` too. Without it a fresh
+  clone finds every output `not built by this project` and refuses to rebuild it after an edit.
+- If the built files are in `.gitignore`, add `.stos-toolkit/` there as well.
 
 ## Checked
 Tried by the author on a real project: works fine. `tests/test_project.py`: manifest checking, every item type, the same bytes as a direct conversion (and as `testdata/BALLS.MBK`),

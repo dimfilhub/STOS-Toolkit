@@ -28,7 +28,8 @@ one is made. Open one with **Project > Open project...** (or **New project...**,
 workbench asks **once**: "Create the Toolkit files here?". Only **Yes** writes anything: the manifest, an `art/` folder for pictures and
 an assets folder for the built files (`assets/`, or the name given with `--assets-folder`, which STOS Studio takes from its own
 setting). Your other files, such as `main.stos`, are not touched. **No** opens the workbench with no project. If the project has a
-`.gitignore` that does not list `.stos-toolkit/` (the Toolkit's small state folder), a second question offers to add that line. The
+`.gitignore` that does not list `.stos-toolkit/` (the Toolkit's small state folder), a second question offers to add that line. Say **Yes** only if your built files are not committed either (see
+[project-manifest.md](project-manifest.md)). The
 menu **Project > New project...** does the same without the first question, because you chose it.
 
 The **Project panel** on the left has:

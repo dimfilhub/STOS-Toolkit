@@ -717,7 +717,8 @@ runs):</p>
   or the <code>--assets-folder</code> name). Your other files (such as <code>main.stos</code>) are not touched. <strong>No</strong> opens the workbench
   without a project.</li>
 <li>If the project has a <code>.gitignore</code> that does not list <code>.stos-toolkit/</code> (the Toolkit's small state folder), a second
-  question offers to add that line. The Toolkit never creates a <code>.gitignore</code> itself.</li>
+  question offers to add that line. Say <strong>Yes</strong> only if your built files are not committed either (section 8). The
+  Toolkit never creates a <code>.gitignore</code> itself.</li>
 <li><strong>New project...</strong> asks the same <code>.gitignore</code> question.</li>
 </ul>
 <h3 id="53-the-panel">5.3 The panel</h3>
@@ -1497,8 +1498,8 @@ sprites come out in reading order: top to bottom, left to right.</p>
   stos-toolkit.json     the manifest: the items and their recipes (commit it to git)
   art/                  source pictures (PNG sheets, title pictures, ...)
   assets/               the built Atari files: BALLS.MBK, TITLE.MBK, ... (STOS Studio copies them to the ST drive)
-  .stos-toolkit/        the Toolkit's notes about the last build (state.json; safe to delete; not for git)
-  .gitignore            if you use git: add the line  .stos-toolkit/
+  .stos-toolkit/        the Toolkit's notes about the last build (state.json; safe to delete)
+  .gitignore            if you use git: see below for .stos-toolkit/
 </code></pre>
 <ul>
 <li><code>stos-toolkit build --init</code>, <strong>Project &gt; New project...</strong> and the "Create the Toolkit files here?" question make
@@ -1510,6 +1511,9 @@ sprites come out in reading order: top to bottom, left to right.</p>
 <li>Output names must be Atari names (8 letters, a dot, 3 letters), and all paths stay inside the project folder.</li>
 <li>If you delete <code>.stos-toolkit/</code>, the next build cannot tell what it made before, so existing outputs show as <code>not built
   by this project</code> until you rebuild them (with <code>--force</code>, or <strong>Yes</strong> in the workbench).</li>
+<li>With git, treat <code>.stos-toolkit/</code> the same way as the built files. If you commit <code>assets/</code> (so others can run the game
+  without building it), commit <code>.stos-toolkit/</code> too: without it a fresh clone shows every output as <code>not built by this
+  project</code> and refuses to rebuild it after an edit. If <code>assets/</code> is in <code>.gitignore</code>, add <code>.stos-toolkit/</code> there as well.</li>
 </ul>
 <p>All the manifest keys and settings, with an example: <a href="https://github.com/dimfilhub/STOS-Toolkit/blob/main/docs/project-manifest.md">project-manifest.md</a>.</p>
 </section><section><h2 id="9-working-with-stos-studio">9. Working with STOS Studio</h2>
